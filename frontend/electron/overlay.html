@@ -1,0 +1,268 @@
+<!doctype html>
+<html>
+
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="Content-Security-Policy"
+        content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:;">
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Connection Status</title>
+    <style>
+        html,
+        body {
+            height: 100%;
+            margin: 0;
+            background: transparent;
+            font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            user-select: none;
+            overflow: hidden;
+        }
+
+        .overlay {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0;
+            background: transparent;
+            pointer-events: auto;
+            -webkit-app-region: no-drag;
+        }
+
+        .toast {
+            width: calc(100% - 20px);
+            min-height: 148px;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            box-sizing: border-box;
+            padding: 18px 18px 18px 20px;
+            color: #f8fafc;
+            background: #111827;
+            border: 1px solid rgba(148, 163, 184, 0.18);
+            border-left: 5px solid #ef4444;
+            border-radius: 8px;
+            box-shadow: 0 22px 60px rgba(0, 0, 0, 0.42);
+            animation: slideIn 180ms ease;
+        }
+
+        .toast-icon {
+            width: 42px;
+            height: 42px;
+            flex: 0 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #f87171;
+            background: rgba(239, 68, 68, 0.1);
+            border: 1px solid rgba(248, 113, 113, 0.18);
+            border-radius: 8px;
+        }
+
+        .toast-body {
+            min-width: 0;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            padding-right: 8px;
+        }
+
+        .toast-title {
+            color: #f8fafc;
+            font-size: 17px;
+            font-weight: 800;
+            line-height: 1.25;
+        }
+
+        .toast-text {
+            color: #a8b4c7;
+            font-size: 13px;
+            line-height: 1.45;
+        }
+
+        .toast-actions {
+            flex: 0 0 auto;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-left: 6px;
+        }
+
+        .btn--warning {
+            height: 40px;
+            padding: 0 16px;
+            border: none;
+            border-radius: 8px;
+            background: #ef4444;
+            color: #ffffff;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 800;
+            white-space: nowrap;
+            box-shadow: 0 10px 24px rgba(239, 68, 68, 0.22);
+            transition:
+                background 140ms ease,
+                transform 100ms ease;
+        }
+
+        .btn--warning:hover {
+            background: #dc2626;
+            transform: translateY(-1px);
+        }
+
+        .btn--warning:active {
+            transform: translateY(1px);
+        }
+
+        .close-btn {
+            width: 32px;
+            height: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0;
+            border: 1px solid transparent;
+            border-radius: 6px;
+            background: transparent;
+            color: #8ea0b8;
+            cursor: pointer;
+            font-size: 17px;
+            line-height: 1;
+        }
+
+        .close-btn:hover {
+            background: rgba(148, 163, 184, 0.1);
+            border-color: rgba(148, 163, 184, 0.14);
+            color: #f8fafc;
+        }
+
+        body[data-type="success"] .toast {
+            border-left-color: #22c55e;
+        }
+
+        body[data-type="success"] .toast-icon {
+            color: #34d399;
+            background: rgba(34, 197, 94, 0.1);
+            border-color: rgba(52, 211, 153, 0.18);
+        }
+
+        body[data-type="success"] .btn--warning {
+            background: #2563eb;
+            box-shadow: 0 10px 24px rgba(37, 99, 235, 0.22);
+        }
+
+        body[data-type="success"] .btn--warning:hover {
+            background: #1d4ed8;
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateY(8px) scale(0.98);
+                opacity: 0;
+            }
+
+            to {
+                transform: translateY(0) scale(1);
+                opacity: 1;
+            }
+        }
+    </style>
+</head>
+
+<body data-type="warning">
+    <div class="overlay">
+        <div class="toast" role="dialog" aria-live="polite">
+            <div class="toast-icon" id="icon-wrap">
+                <svg id="icon-svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#dc2626"
+                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path id="icon-path"
+                        d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" />
+                    <line x1="12" y1="9" x2="12" y2="13" />
+                    <line x1="12" y1="17" x2="12.01" y2="17" />
+                </svg>
+            </div>
+            <div class="toast-body">
+                <div class="toast-title" id="title">Connection interrupted</div>
+                <div class="toast-text" id="message">Tracking paused because the network connection was lost.</div>
+            </div>
+            <div class="toast-actions">
+                <button id="continue" class="btn--warning"><span class="button-text">Continue Offline</span></button>
+                <button id="close-btn" class="close-btn" title="Close">x</button>
+            </div>
+        </div>
+    </div>
+    <script>
+        (() => {
+            const continueButton = document.getElementById('continue');
+            const closeButton = document.getElementById('close-btn');
+            const titleEl = document.getElementById('title');
+            const messageEl = document.getElementById('message');
+            const toastEl = document.querySelector('.toast');
+            const iconPath = document.getElementById('icon-path');
+
+            const applyTypeStyles = (type) => {
+                const nextType = type || 'warning';
+                document.body.dataset.type = nextType;
+
+                if (nextType === 'success') {
+                    toastEl.style.borderLeftColor = '#22c55e';
+                    iconPath.setAttribute('stroke', '#22c55e');
+                } else {
+                    toastEl.style.borderLeftColor = '#ef4444';
+                    iconPath.setAttribute('stroke', '#dc2626');
+                }
+            };
+
+            const updateOverlay = (msg) => {
+                if (!msg) return;
+                requestAnimationFrame(() => {
+                    if (msg.title) titleEl.textContent = msg.title;
+                    if (msg.body) messageEl.textContent = msg.body;
+                    if (msg.buttonText) continueButton.querySelector('.button-text').textContent = msg.buttonText;
+                    applyTypeStyles(msg.type);
+                    continueButton.style.display = msg.showContinue === false ? 'none' : '';
+                });
+            };
+
+            continueButton.addEventListener('click', async () => {
+                try {
+                    if (window.electronAPI?.overlayContinue) await window.electronAPI.overlayContinue();
+                } catch (e) { }
+                try { window.close(); } catch (e) { }
+            });
+
+            closeButton.addEventListener('click', async () => {
+                try {
+                    if (window.electronAPI?.overlayClose) await window.electronAPI.overlayClose();
+                } catch (e) { }
+                try { window.close(); } catch (e) { }
+            });
+
+            (async () => {
+                try {
+                    const msg = await window.electronAPI?.getOverlayMessage?.();
+                    updateOverlay(msg);
+                } catch (e) {
+                    console.warn('Failed to read overlay message', e);
+                }
+
+                try {
+                    if (window.electronAPI?.onOverlayInit) {
+                        window.electronAPI.onOverlayInit((m) => updateOverlay(m));
+                    }
+                    if (window.electronAPI?.onOverlayUpdate) {
+                        window.electronAPI.onOverlayUpdate((m) => updateOverlay(m));
+                    }
+                } catch (e) {
+                    console.warn('Failed to attach overlay listeners', e);
+                }
+            })();
+        })();
+    </script>
+</body>
+
+</html>

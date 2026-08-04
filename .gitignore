@@ -1,0 +1,41 @@
+# ==========================================
+# TrackFlow - Global Gitignore
+# ==========================================
+
+# ------------------------------------------
+# General / OS / Editor
+# ------------------------------------------
+.DS_Store
+.vscode/
+.idea/
+*.log
+
+# ------------------------------------------
+# Backend (Python / FastAPI / SQLAlchemy)
+# ------------------------------------------
+backend/venv/
+backend/__pycache__/
+backend/*.py[cod]
+backend/*$py.class
+backend/.env
+
+# Ignore the SQLite database to prevent pushing sensitive user data
+backend/data/*.db
+
+# Ignore user-generated screenshots
+backend/data/screenshots/*
+!backend/data/screenshots/.keep
+
+# ------------------------------------------
+# Frontend (Node / React / Electron)
+# ------------------------------------------
+frontend/node_modules/
+frontend/dist/
+frontend/dist-ssr/
+frontend/release_new/
+frontend/offline-uploads/
+frontend/.env
+frontend/*.local
+frontend/npm-debug.log*
+frontend/yarn-debug.log*
+frontend/yarn-error.log*
