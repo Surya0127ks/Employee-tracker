@@ -6,8 +6,11 @@ These screenshots show the current TrackFlow desktop app UI across login and tra
 
 
 ### Employee Tracker
+![TrackFlow Sign-in Dark Mode](docs/screenshots/sign-dark.png)
 ![TrackFlow Tracker Dark Mode](docs/screenshots/tracker-dark.png)
 ![TrackFlow Tracker Light Mode](docs/screenshots/tracker-light.png)
+![TrackFlow Admin Light Mode](docs/screenshots/admin.png)
+
 
 TrackFlow is a desktop employee time-tracking app built with Electron and React for the frontend and FastAPI for the backend. It supports user login, session timing, screenshot capture, offline sync, and admin management.
 
