@@ -169,7 +169,4 @@ Example Markdown:
 - Add separate `frontend/README.md` and `backend/README.md`
 - Add Alembic migrations for DB management
 - Add more screenshots for login, tracker, and admin pages
-
----
-
-If you want, I can also create a dedicated `frontend/README.md` and `backend/README.md`.
+- Add global db (Aws storgae s3 bucket ) for remote access
